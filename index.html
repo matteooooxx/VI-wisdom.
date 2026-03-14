@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VI-WISDOM MEMORIES</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Patrick Hand', cursive;
+  background: linear-gradient(135deg, #fef9d7, #ffe4e1, #d1f7ff);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* Book Cover */
+#bookCover {
+  width: 90%;
+  max-width: 600px;
+  height: 300px;
+  background: #8b5a2b;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 2.5rem;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  perspective: 1000px;
+  transition: transform 1s ease, opacity 1s ease;
+}
+#bookCover.open { transform: rotateY(-120deg) translateX(-50%); opacity: 0; }
+
+/* Pages */
+.page {
+  width: 90%;
+  max-width: 600px;
+  background: #fff8dc;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.hidden { opacity: 0; pointer-events: none; transform: translate(-50%, -60%); }
+
+h1 { font-family: 'Patrick Hand', cursive; color: #ff6347; margin-bottom: 15px; font-size: 1.8rem; }
+p { font-family: 'Patrick Hand', cursive; font-size: 1rem; line-height: 1.5; margin-bottom: 15px; }
+
+/* Typing effect */
+.typing-text { border-right: 2px solid #ff6347; white-space: pre-wrap; overflow: hidden; }
+
+/* Next Button */
+button {
+  background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-top: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+button:hover {
+  background: linear-gradient(45deg, #fad0c4, #ff9a9e);
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+button span.arrow { font-size: 1.2rem; animation: bounce 1s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* Scrapbook Collage */
+.collage { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 10px; width: 100%; margin-top: 20px; }
+.photo-slot { position: relative; border: 2px dashed #ff6347; border-radius: 12px; width: 100%; height: 100px; overflow: hidden; cursor: pointer; }
+.photo-slot img { width: 100%; height: 100%; object-fit: cover; transition: all 0.5s ease; }
+
+/* Video */
+#videoSection video { width: 100%; border-radius: 12px; margin-top: 20px; }
+
+/* Lightbox */
+#lightbox {
+  position: fixed;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+#lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.5);
+  animation: zoomIn 0.5s ease forwards;
+}
+@keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Responsive */
+@media (max-width: 400px){
+  h1 { font-size: 1.5rem; }
+  p { font-size: 0.95rem; }
+  .collage { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); }
+  #bookCover { font-size: 2rem; height: 220px; }
+  .photo-slot { height: 80px; }
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="MINSAN.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Book Cover -->
+<div id="bookCover">VI-WISDOM MEMORIES</div>
+
+<!-- Page 1: Letter -->
+<div class="page hidden" id="page1">
+  <h1>Dear Tatay Dan,</h1>
+  <p id="letter" class="typing-text">
+Wow! Time really flies, and here we are graduating from Grade 6 Wisdom! 🎓  
+I just wanted to say a huge THANK YOU for your patience, guidance, and all the lessons, laughter, and memories along the way.
+
+Your encouragement really made a difference in our journey. We hope to make you proud as we take this next step!
+
+Wishing you all the happiness and energy you shared with us throughout the year! 
+MARAMING SALAMAT PO AT MAHAL NA MAHAL KA NAMIN! 💛
+  </p>
+  <button onclick="nextPage1()">Next <span class="arrow">➡️</span></button>
+</div>
+
+<!-- Page 2: Scrapbook Collage -->
+<div class="page hidden" id="page2">
+  <h1>Memories from Grade 6 Wisdom 📸</h1>
+  <div class="collage" id="collageContainer">
+    <div class="photo-slot"><img src="1.jpg" alt="Photo 1"></div>
+    <div class="photo-slot"><img src="2.jpg" alt="Photo 2"></div>
+    <div class="photo-slot"><img src="3.jpg" alt="Photo 3"></div>
+    <div class="photo-slot"><img src="4.jpg" alt="Photo 4"></div>
+    <div class="photo-slot"><img src="5.jpg" alt="Photo 5"></div>
+    <div class="photo-slot"><img src="6.jpg" alt="Photo 6"></div>
+    <div class="photo-slot"><img src="7.jpg" alt="Photo 7"></div>
+    <div class="photo-slot"><img src="8.jpg" alt="Photo 8"></div>
+  </div>
+  <button onclick="nextPage2()">Next <span class="arrow">➡️</span></button>
+</div>
+
+<!-- Page 3: Video -->
+<div class="page hidden" id="page3">
+  <h1>🎥</h1>
+  <video id="gradVideo" controls>
+    <source src="WISDOMMEMORIES.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="">
+</div>
+
+<script>
+const music = document.getElementById('bgMusic');
+const bookCover = document.getElementById('bookCover');
+const page1 = document.getElementById('page1');
+const page2 = document.getElementById('page2');
+const page3 = document.getElementById('page3');
+const slots = document.querySelectorAll('.photo-slot');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const gradVideo = document.getElementById('gradVideo');
+
+// Typing animation
+function typeText(element) {
+  const text = element.innerText;
+  element.innerText = '';
+  let i = 0;
+  const speed = 30;
+  function type() {
+    if (i < text.length) {
+      element.innerText += text.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    }
+  }
+  type();
+}
+
+// Open book & play music
+bookCover.addEventListener('click', () => {
+  bookCover.classList.add('open');
+  music.play().catch(()=>console.log('Autoplay blocked.'));
+  setTimeout(()=>{
+    bookCover.style.display='none';
+    page1.classList.remove('hidden');
+    typeText(document.getElementById('letter'));
+  },1000);
+});
+
+// Next button Page 1 -> Page 2
+function nextPage1() {
+  page1.classList.add('hidden');
+  page2.classList.remove('hidden');
+
+  slots.forEach(slot => {
+    slot.addEventListener('click', () => {
+      const img = slot.querySelector('img');
+      if(img){
+        lightboxImg.src = img.src;
+        lightbox.style.display = 'flex';
+      }
+    });
+  });
+}
+
+// Next button Page 2 -> Page 3
+function nextPage2() {
+  page2.classList.add('hidden');
+  page3.classList.remove('hidden');
+  gradVideo.play();
+}
+
+// Close lightbox
+function closeLightbox(){ lightbox.style.display='none'; }
+</script>
+
+</body>
+</html>
